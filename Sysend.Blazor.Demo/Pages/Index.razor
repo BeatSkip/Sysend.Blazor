@@ -3,50 +3,48 @@
 
 <PageTitle>Index</PageTitle>
 
-
 <MudText Typo="Typo.h3" GutterBottom="true">Hello, world!</MudText>
 <MudText Class="mb-8">Welcome to your new app, powered by MudBlazor!</MudText>
 
-<MudList>
-    <MudListItem>
+<MudList T="string">
+	<MudListItem T="string">
 		<MudCard>
 			<MudTextField @bind-Value="TextIdentifier" Label="Standard" Variant="Variant.Text"></MudTextField>
 		</MudCard>
-        
-    </MudListItem>
+	</MudListItem>
 
-	@foreach(var item in guids)
+	@foreach (var item in guids)
 	{
-		<MudListItem>
-		    <MudText Typo="Typo.h3" GutterBottom="true">@item</MudText>
+		<MudListItem T="string">
+			<MudText Typo="Typo.h3" GutterBottom="true">@item</MudText>
 		</MudListItem>
 	}
-    
 </MudList>
 
-
 @code {
-
-	private List<string> guids = new List<string>();
-
+	private List<string> guids = new();
 
 	private string text = "Sysend";
 
-	public string TextIdentifier {
-		get { return text; } 
-		set { if (text != value)
+	public string TextIdentifier
+	{
+		get => text;
+		set
+		{
+			if (text != value)
 				sysend.UpdateIdentifier(value);
-			text = value; } 
+			text = value;
+		}
 	}
 
 	protected override async Task OnAfterRenderAsync(bool firstRender)
 	{
-		if(firstRender){
+		if (firstRender)
+		{
 			sysend.ClientsUpdated += ClientsUpdated;
 			await sysend.StartAsync();
 			StateHasChanged();
 		}
-
 	}
 
 	private void ClientsUpdated(object sender, EventArgs e)
